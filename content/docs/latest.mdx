@@ -13,6 +13,28 @@ for specialized workflows, provider-hosted **Server Tools**, and a huge wave of 
 
 <Installer />
 
+## December 2, 2026
+
+### Codex CLI provider for ChatGPT subscriptions
+
+A new **`codex`** provider (`@ai-sdk/codex-cli`) uses your local **[Codex CLI](https://github.com/openai/codex)
+(`codex`)**, so you can chat through your existing ChatGPT/Codex subscription. It works like
+`@ai-sdk/google-cli` (`agy`) and `@ai-sdk/anthropic-cli` (`claude`), and it's enabled by default whenever
+`codex` is in your `PATH`.
+
+- **Same models as OpenAI**: `codex` uses the **openai** provider's model catalog, so every OpenAI model
+  shows up in the picker under the **codex** provider.
+- **Streaming responses & reasoning**: Each turn runs `codex exec --json` in an ephemeral, read-only sandbox
+  inside a temporary working directory. Responses and reasoning stream live, and token usage, including
+  cached input tokens, is reported back.
+- **Reasoning effort, JSON schemas & attachments**: Reasoning effort maps to `model_reasoning_effort`, and
+  `json_schema` response formats map to `--output-schema`. Images are passed with `--image`, and audio and
+  file attachments are saved into the turn's working directory for Codex to inspect.
+- **C# `ServiceStack.AI.Chat` parity**: `CodexCliProvider` is also built into **ServiceStack.AI.Chat** and
+  uses the local `codex` binary when it's in `PATH`.
+
+Sign in once with `codex login`, then select **codex** in the model picker's provider filters.
+
 ## November 25, 2026
 
 ### Google Antigravity (`agy`) CLI provider & media support for CLI subscriptions
