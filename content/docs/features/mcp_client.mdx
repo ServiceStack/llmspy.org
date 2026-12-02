@@ -8,8 +8,7 @@ into llms.py conversations. Add a connection from the **Tools → MCP Connection
 tools a model can use, and review its calls before they reach the remote service.
 
 `mcp_client` is **included and enabled by default**. There is no extension to install and no
-additional Python dependency beyond llms.py's normal runtime dependencies. Its shared connection
-UI also appears in ServiceStack AI.Chat.
+additional Python dependency beyond llms.py's normal runtime dependencies.
 
 <Screenshot src="/img/mcp-client/mcp_client-01-tools.webp" alt="MCP Connections in the llms.py Tools page" />
 
@@ -100,7 +99,7 @@ Select **Connect**, then **Open sign-in** to authorize the App. On success, the 
 attempts to close and the Tools page loads the server's tools. If the tab remains open, select
 **Close this tab**; use **Load tools** on the Tools page if needed.
 
-llms.py chooses OAuth scopes in the same order as AI.Chat: scopes in the MCP server's authorization
+llms.py chooses OAuth scopes in the order: scopes in the MCP server's authorization
 challenge, scopes advertised in its protected-resource metadata, then the optional **Scopes** value
 in Advanced OAuth settings. When the authorization server advertises `offline_access`, llms.py also
 requests it so the provider can issue a refresh token. GitHub advertises its MCP scopes, so its

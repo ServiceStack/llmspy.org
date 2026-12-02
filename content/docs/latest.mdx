@@ -30,8 +30,6 @@ A new **`codex`** provider (`@ai-sdk/codex-cli`) uses your local **[Codex CLI](h
 - **Reasoning effort, JSON schemas & attachments**: Reasoning effort maps to `model_reasoning_effort`, and
   `json_schema` response formats map to `--output-schema`. Images are passed with `--image`, and audio and
   file attachments are saved into the turn's working directory for Codex to inspect.
-- **C# `ServiceStack.AI.Chat` parity**: `CodexCliProvider` is also built into **ServiceStack.AI.Chat** and
-  uses the local `codex` binary when it's in `PATH`.
 
 Sign in once with `codex login`, then select **codex** in the model picker's provider filters.
 
@@ -50,21 +48,18 @@ subscriptions.
   (`claude`) now advertise and support image and audio inputs (plus PDF/file attachments), sending native
   image/document blocks where supported and materializing media files into a per-request temp directory for
   CLI inspection.
-- **C# `ServiceStack.AI.Chat` parity**: `GoogleCliProvider` and `AnthropicCliProvider` are now built into
-  **ServiceStack.AI.Chat**, using local `agy` and `claude` binaries when present in `PATH` and falling back
-  automatically to `GOOGLE_GENERATIVE_AI_API_KEY` and `ANTHROPIC_API_KEY` on hosted servers.
 
 ### Switch ChatGPT subscriptions cleanly on disconnect
 
 Disconnecting an **OpenAI Subscription** in Settings now clears the saved workspace registration alongside
-local tokens in both **llms.py** and **ServiceStack.AI.Chat**. Clicking **Continue with ChatGPT** afterward
+local tokens in **llms.py**. Clicking **Continue with ChatGPT** afterward
 starts a fresh registration so you can switch to a different ChatGPT account or workspace without manual
 cleanup.
 
 ### Sarvam AI joins the provider lineup
 
 [**Sarvam AI**](https://docs.sarvam.ai/api/token-factory/models) (Token Factory v2) is now supported in
-**llms.py** and **ServiceStack.AI.Chat** (contributed in [PR #53](https://github.com/ServiceStack/llms/pull/53)).
+**llms.py**.
 Its OpenAI-compatible API (`https://api.sarvam.ai/v2`) brings 7 models to the picker, including
 **Sarvam-105B**, **Sarvam-105B Conversations**, **GLM-5.3**, **GLM-5.3-Flash**, **DeepSeek V4.1 Flash**,
 and **Gemma 4 31B IT**, complete with tool calling and reasoning support.
@@ -108,7 +103,7 @@ This update gives your AI work a home beyond the chat window. Turn repeatable ju
 **Decision Studio** recipes, inspect and commit what your agents build with the new **workspace and Git
 panels**, bring existing repositories into **Projects**, and keep your Gemini knowledge sources current
 with portable saved imports. You can also connect your personal ChatGPT account for eligible
-subscription chat—and host the same interface in C# with **ServiceStack.AI.Chat**.
+subscription.
 
 #### Decision Studio: small questions, useful answers
 
@@ -210,17 +205,6 @@ Remote publishing now belongs to [**share_llmspy**](/docs/features/publishing), 
 appears for a selected project or a chat belonging to one; the Share icon disappears when no tabs are
 available. Extensions can add their own ordered tabs with
 [`ctx.setShareOptions`](/docs/extensions/ui#sharing-options).
-
-In [**C# AI.Chat**](/docs/features/ai-chat#sharing-projects), static exports default to the web content
-directory's `p` folder, typically `wwwroot/p`. Without `baseUrl`, links use the Chat UI's current domain.
-Static sharing is enabled by default; remote sharing is an explicit opt-in.
-
-#### The same UI, now for C# applications
-
-**ServiceStack.AI.Chat** ports the backend to ServiceStack with Identity Auth, OrmLite persistence, and
-App_Data storage while sharing the llms.py frontend verbatim. Projects, Git, Decision Studio, Gemini,
-profiles, and publishing keep the same interface. Host permissions and backend capabilities remain
-explicit. Read the [C# AI.Chat integration guide](/docs/features/ai-chat).
 
 #### Small improvements throughout the workspace
 
@@ -594,8 +578,8 @@ The agent runtime has been redesigned for long-running, multi-step agent workflo
 
 - **Durable Background Execution**: Submitting a prompt immediately returns UI control while the agent executes asynchronously as a background run. Tasks execute in bounded slices, checkpointing state, steps, and canonical messages between slices rather than failing at arbitrary tool iteration limits.
 - **Resilient to Refreshes & Restarts**: Run state, steps, tool progress, and canonical messages are durably persisted in the database. Closing or refreshing the browser does not interrupt active runs, and server restarts cleanly requeue interrupted work without leaving orphaned tasks.
-- **Automatic Non-Destructive Context Compaction**: AI.Chat actively tracks model context window consumption. When nearing context limits, older conversation turns are hierarchically summarized into structured context snapshots while preserving initial instructions and recent verbatim messages. Canonical chat history remains intact and fully auditable.
-- **High-Performance Head/Tail Thread Loading**: Massive conversations with thousands of messages load instantly without freezing the browser or transferring multi-megabyte payloads. AI.Chat initially loads the first 20 requirements messages and the latest 100 messages with sequence-aware gap navigation to expand history on demand.
+- **Automatic Non-Destructive Context Compaction**: When nearing context limits, older conversation turns are hierarchically summarized into structured context snapshots while preserving initial instructions and recent verbatim messages. Canonical chat history remains intact and fully auditable.
+- **High-Performance Head/Tail Thread Loading**: Massive conversations with thousands of messages load instantly without freezing the browser or transferring multi-megabyte payloads.
 - **Real-Time Streaming with Auto-Fallback**: Live updates and token streaming default to low-overhead Server-Sent Events (SSE), with automatic client-side fallback to long polling when proxies or networks block event streams.
 - **Enhanced Progress & Diagnostics UX**: Features a real-time context utilization indicator, live progress during context reduction, elapsed waiting timers that reset on activity (eliminating false stalled warnings), and persistent error state reporting.
 - **Safe Model & Tool Compatibility**: Provider payloads are projected independently from canonical history, ensuring strict text-only models safely handle media attachments and tool call/result pairs remain atomically linked across checkpoints.

@@ -73,10 +73,6 @@ Use `["share_static"]` for remote sharing only, or `["share_static", "share_llms
 Merge these names into any existing disable list. Remove a name from the list to enable that extension
 again, and restart llms. The `LLMS_DISABLE` environment variable can also disable extensions.
 
-In **C# AI.Chat**, `share_static` is enabled and `share_llmspy` is disabled by default. Enable remote
-sharing with `chat.ShareLlmspy.Enabled = true` before registering the plugin, and remove it from any
-host disable lists. See [C# sharing configuration](/docs/features/ai-chat#sharing-projects).
-
 ## Publishing to a Static Folder
 
 Use **Folder** to export HTML, CSS, JavaScript, and other build output for a static server:
@@ -124,12 +120,6 @@ configured data root). The file is optional; with no file, these defaults apply:
 Restart the host after configuration changes. These are global host settings; named-user account
 settings do not override them. With a configured `baseUrl`, the panel shows the full project link.
 With an empty or null `baseUrl`, Python shows the URL path, such as `/p/alice/my-project/`.
-
-**C# AI.Chat** uses `App_Data/chat/user/default/share_static/config.json`. Omit `directory` to default
-to `<WebContentDirectory>/p`, typically `wwwroot/p`. An empty or null `baseUrl` produces a link on the
-Chat UI's current domain, such as `https://example.com/p/alice/my-project/`, independent of `/chat`.
-Code configuration is also supported through the typed `ShareStatic.StaticPublish` property;
-see the [C# guide](/docs/features/ai-chat#sharing-projects).
 
 ### Serve the Export
 
